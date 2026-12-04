@@ -1,0 +1,29 @@
+#!/sbin/openrc-run
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright 2026 Nitrux Latinoamericana S.C. <hello@nxos.org>
+
+description="Activates Easy Anti-Cheat v2 on demand"
+command="/usr/libexec/eacv2-openrc-activate"
+command_args="--executable \"${eac_binary:-/usr/local/bin/easyanticheat_eos}\" --ready-fd 3"
+command_user="root:root"
+supervisor=supervise-daemon
+notify="fd:3"
+retry="TERM/12/KILL/3"
+respawn_delay=1
+respawn_max=3
+respawn_period=10
+output_log="/var/log/easyanticheat_eos.log"
+error_log="/var/log/easyanticheat_eos.log"
+
+depend() {
+    need localmount
+    after modules
+}
+
+start_pre() {
+    if [ ! -x "${eac_binary:-/usr/local/bin/easyanticheat_eos}" ]; then
+        eerror "Install Epic's Easy Anti-Cheat executable before starting this service."
+        return 1
+    fi
+    checkpath -f -m 0640 -o root:root /var/log/easyanticheat_eos.log
+}

@@ -1,0 +1,14 @@
+/build/
+/debian/.debhelper/
+/debian/debhelper-build-stamp
+/debian/eacv2-openrc/
+/debian/files
+/debian/*.debhelper
+/debian/*.substvars
+/tests/__pycache__/
+*.deb
+*.build
+*.buildinfo
+*.changes
+*.dsc
+*.tar.*

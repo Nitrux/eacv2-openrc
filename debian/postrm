@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = purge ] && command -v rc-update >/dev/null 2>&1; then
+    rc-update --all delete easyanticheat_eos || true
+fi
+
+#DEBHELPER#

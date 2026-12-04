@@ -1,0 +1,16 @@
+Source: eacv2-openrc
+Section: misc
+Priority: optional
+Maintainer: Uri Herrera <uri_herrera@nxos.org>
+Build-Depends: debhelper-compat (= 13), g++, python3
+Standards-Version: 4.6.2
+Homepage: https://nxos.org
+Rules-Requires-Root: no
+
+Package: eacv2-openrc
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}, openrc
+Description: Easy Anti-Cheat v2 socket activation for OpenRC
+ Provides an OpenRC service and activation helper for the Easy Anti-Cheat
+ executable installed by Epic's launcher. Handles the activation socket,
+ readiness notifications, startup limits, and process shutdown.
