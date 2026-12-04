@@ -9,8 +9,10 @@ Rules-Requires-Root: no
 
 Package: eacv2-openrc
 Architecture: amd64
-Depends: ${shlibs:Depends}, ${misc:Depends}, openrc
+Depends: ${shlibs:Depends}, ${misc:Depends}, openrc, python3, pkexec, libelogind0, ca-certificates
 Description: Easy Anti-Cheat v2 socket activation for OpenRC
  Provides an OpenRC service and activation helper for the Easy Anti-Cheat
  executable installed by Epic's launcher. Handles the activation socket,
  readiness notifications, startup limits, and process shutdown.
+ Provides a launcher wrapper and PolicyKit helper to cache verified Epic setup,
+ prepare its service in the current overlay, and authorize the desktop user.

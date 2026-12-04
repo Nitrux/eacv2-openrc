@@ -16,7 +16,12 @@ class PackagingTest(unittest.TestCase):
             root = Path(temporary)
             subprocess.run(["make", "install", "DESTDIR=" + temporary], cwd=REPO, capture_output=True, check=True)
             paths = {"usr/libexec/eacv2-openrc-activate": 0o755, "etc/init.d/easyanticheat_eos": 0o755,
-                     "etc/conf.d/easyanticheat_eos": 0o644}
+                     "etc/conf.d/easyanticheat_eos": 0o644,
+                     "usr/bin/eacv2-nx": 0o755, "usr/libexec/eacv2-nx-prepare": 0o755,
+                     "usr/libexec/eacv2-openrc/eacv2_nx.py": 0o644,
+                     "usr/libexec/eacv2-openrc/compat/systemctl": 0o755,
+                     "usr/share/eacv2-openrc/setup.json": 0o644,
+                     "usr/share/polkit-1/actions/org.nitrux.eacv2.prepare.policy": 0o644}
             for name, mode in paths.items():
                 self.assertEqual((root / name).stat().st_mode & 0o777, mode)
             subprocess.run(["make", "uninstall", "DESTDIR=" + temporary], cwd=REPO, capture_output=True, check=True)

@@ -1,0 +1,6 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: BSD-3-Clause
+import sys
+sys.path.insert(0, '/usr/libexec/eacv2-openrc')
+import eacv2_nx
+sys.exit(eacv2_nx.main(eacv2_nx.launch))

@@ -2,6 +2,10 @@
 # SPDX-License-Identifier: BSD-3-Clause
 # Copyright 2026 Nitrux Latinoamericana S.C. <hello@nxos.org>
 
+# Private elogind compatibility for Epic's executable, outside the global library path.
+export LD_LIBRARY_PATH="/run/eacv2-nx/lib"
+unset EACV2_NX_PREPARING
+
 description="Activates Easy Anti-Cheat v2 on demand"
 command="/usr/libexec/eacv2-openrc-activate"
 command_args="--executable \"${eac_binary:-/usr/local/bin/easyanticheat_eos}\" --ready-fd 3"

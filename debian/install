@@ -1,2 +1,8 @@
 build/eacv2-openrc-activate usr/libexec
 etc /
+bin/eacv2-nx usr/bin
+libexec/eacv2-nx-prepare usr/libexec
+libexec/eacv2_nx.py usr/libexec/eacv2-openrc
+libexec/compat/systemctl usr/libexec/eacv2-openrc/compat
+data/setup.json usr/share/eacv2-openrc
+data/org.nitrux.eacv2.prepare.policy usr/share/polkit-1/actions
